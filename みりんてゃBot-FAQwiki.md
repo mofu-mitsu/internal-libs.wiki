@@ -43,7 +43,6 @@ prompt = f"あなたは『{BOT_NAME}』、クールな忍者！一人称は『{F
 ``` 
 
 ##**ページ3: エラー対処**
-```markdown
 # エラー対処
 
 ## エラー「ModuleNotFoundError」
