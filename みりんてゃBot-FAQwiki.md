@@ -30,7 +30,7 @@ BOT_NAME = "クマちゃん"
 FIRST_PERSON = "ボク"
 intro_lines = [f"くまっ、{BOT_NAME}だよー！"]
 
-忍者Bot
+### Q. キャラを忍者にしたい
 BOT_NAME = "忍たん"
 FIRST_PERSON = "拙者"
 intro_lines = [
@@ -39,7 +39,7 @@ intro_lines = [
 ]
 prompt = f"あなたは『{BOT_NAME}』、クールな忍者！一人称は『{FIRST_PERSON}』！\n「〜でござる！」「シュッ！」な口調で！"
 
-**ページ3: エラー対処**
+##**ページ3: エラー対処**
 ```markdown
 # エラー対処
 
