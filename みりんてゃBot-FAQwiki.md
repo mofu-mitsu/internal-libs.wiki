@@ -18,7 +18,6 @@ A. `GIST_ID`や`GIST_TOKEN_REPLY`が間違ってる可能性。GistのURL（例�
 
 ### Q. エラー「CUDA out of memory」
 A. GPUメモリ不足。`torch.cuda.empty_cache()`を試すか、CPUで実行（`device_map="cpu"`）。
-→ 詳しくは[Wiki: エラー対処](#troubleshooting)
 
 ### Q. モデルがロードできません
 A. `cyberagent/open-calm-3b`のダウンロードに失敗した可能性。`transformers==4.36.2`とインターネット接続を確認。
@@ -31,3 +30,30 @@ BOT_NAME = "クマちゃん"
 FIRST_PERSON = "ボク"
 intro_lines = [f"くまっ、{BOT_NAME}だよー！"]
 
+忍者Bot
+BOT_NAME = "忍たん"
+FIRST_PERSON = "拙者"
+intro_lines = [
+    f"シュッ！{BOT_NAME}、参上！",
+    f"忍びの{BOT_NAME}、キミを守るでござる！"
+]
+prompt = f"あなたは『{BOT_NAME}』、クールな忍者！一人称は『{FIRST_PERSON}』！\n「〜でござる！」「シュッ！」な口調で！"
+
+**ページ3: エラー対処**
+```markdown
+# エラー対処
+
+## エラー「ModuleNotFoundError」
+- **原因**: ライブラリ未インストール。
+- **解決**: `pip install -r requirements.txt`を実行。`requirements.txt`に`atproto`, `transformers==4.36.2`など記載。
+
+## エラー「GIST_TOKEN_REPLYが見つかりません」
+- **原因**: `.env`やSecretsに`GIST_TOKEN_REPLY`未設定。
+- **解決**: GitHubでGistトークン生成（スコープ：`gist`）。`.env`に`GIST_TOKEN_REPLY=your_token`。
+
+## リプが来ない
+- **原因**: ログに「⚠️ スキップ」が出てる可能性。
+- **解決**:
+  1. `@your_handle`が正しいか確認。
+  2. Blueskyの通知設定（「Mentions」有効）。
+  3. ログで「⏭️ すでに処理済み」「メンションなし」をチェック。
