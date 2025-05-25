@@ -31,6 +31,8 @@ FIRST_PERSON = "ボク"
 intro_lines = [f"くまっ、{BOT_NAME}だよー！"]
 
 ### Q. キャラを忍者にしたい
+A. `reply_bot.py`で：
+```python
 BOT_NAME = "忍たん"
 FIRST_PERSON = "拙者"
 intro_lines = [
