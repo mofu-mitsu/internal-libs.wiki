@@ -22,6 +22,11 @@ A. GPUメモリ不足。`torch.cuda.empty_cache()`を試すか、CPUで実行（
 ### Q. モデルがロードできません
 A. `cyberagent/open-calm-3b`のダウンロードに失敗した可能性。`transformers==4.36.2`とインターネット接続を確認。
 
+### Q. どんなキャラにできる？
+**A:**  
+クマちゃん、ツンデレ姫、忍者、ギャル、なんでもOK！  
+`BOT_NAME` や `FIRST_PERSON` を変更して、`REPLY_TABLE` や `SAFE_WORDS` を調整すればキャラの雰囲気が作れるよ！
+
 ### Q. キャラをクマちゃんにしたい
 A. `reply_bot.py`で：
 ```python
@@ -53,9 +58,45 @@ prompt = f"あなたは『{BOT_NAME}』、クールな忍者！一人称は『{F
 - **原因**: `.env`やSecretsに`GIST_TOKEN_REPLY`未設定。
 - **解決**: GitHubでGistトークン生成（スコープ：`gist`）。`.env`に`GIST_TOKEN_REPLY=your_token`。
 
+## Gistのエラーが出る！
+**A:**  
+- `GIST_TOKEN_REPLY` と `GIST_ID` が正しいかチェック！
+- Gistが「**公開設定**」になってるか確認してね。
+- `replied.json` が空でもOK！（`[]`の状態）
+
 ## リプが来ない
 - **原因**: ログに「⚠️ スキップ」が出てる可能性。
 - **解決**:
   1. `@your_handle`が正しいか確認。
   2. Blueskyの通知設定（「Mentions」有効）。
   3. ログで「⏭️ すでに処理済み」「メンションなし」をチェック。
+
+---
+
+##**ページ4: エラー対処**
+
+## モデル変えたいんだけど？
+**A:**  
+`generate_reply_via_local_model` 関数の中にある `model_name`（※約400行目あたり）を変更しよう。  
+例：`"meta-llama/Llama-3-8b"`  
+※HuggingFaceのアクセストークンが必要だよ！
+
+---
+
+## 返信が変になる！
+**A:**  
+- `DANGER_ZONE` にNGワードを追加してみて。
+- `temperature` を下げてみよう（例：`0.7`）。  
+　→ ランダム性が減って、安定した返信になりやすいよ。
+- ログを見て、生成されたテキストをチェック！
+
+---
+
+## 長時間動かすと重くなる！
+**A:**  
+モデルのメモリ解放を試してみよう！  
+`initialize_model_and_tokenizer()` の中で以下のように設定して、定期的にリセットできるようにすると◎：
+
+```python
+model = None
+tokenizer = None
