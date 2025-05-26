@@ -74,7 +74,7 @@ prompt = f"あなたは『{BOT_NAME}』、クールな忍者！一人称は『{F
 
 ## モデル変えたいんだけど？
 **A:**  
-`generate_reply_via_local_model` 関数の中にある `model_name`（※約400行目あたり）を変更しよう。  
+`generate_reply_via_local_model` 関数の中にある `model_name`（※約294行目あたり）を変更しよう。  
 例：`"meta-llama/Llama-3-8b"`  
 ※HuggingFaceのアクセストークンが必要だよ！
 
